@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SheetSense — messy sales sheet to clean report</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="logo">▦ SheetSense</div>
+    <h1>Messy sales sheet in.<br><span>Clean report out.</span></h1>
+    <p>Drop an Excel or CSV sales export — SheetSense finds the header, fixes
+       currency text, mixed dates, duplicates and blank rows, then builds the
+       summary, top products and monthly trend for you.</p>
+    <div class="badges"><span>✓ .xlsx + .csv</span><span>✓ In-memory only</span><span>✓ Free &amp; open source</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="upload-card">
+    <div id="drop" class="drop">
+      <div class="drop-icon">⇪</div>
+      <strong>Drag &amp; drop your sales sheet</strong>
+      <small>Expected columns like Date · Product · Category · Qty · Price · Total (aliases understood)</small>
+      <div class="row">
+        <label class="btn primary" for="file">Choose file</label>
+        <input id="file" type="file" accept=".xlsx,.csv,.tsv" hidden>
+        <button class="btn" id="sample" type="button">▶ Try the messy sample</button>
+      </div>
+    </div>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section id="results" hidden>
+    <div class="stats" id="stats"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Revenue by category</h2>
+        <div id="cat-chart"></div>
+      </div>
+      <div class="card">
+        <h2>Revenue by month</h2>
+        <div id="month-chart"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Top products</h2>
+        <table id="top-table"><thead><tr><th>Product</th><th>Revenue</th><th>Units</th><th>Share</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="card" id="quality-card">
+        <h2>🧹 Data cleaned</h2>
+        <ul id="quality" class="quality"></ul>
+        <div class="row downloads">
+          <a class="btn primary" id="dl-xlsx" href="#">⬇ Report (.xlsx)</a>
+          <a class="btn" id="dl-csv" href="#">⬇ Cleaned data (.csv)</a>
+        </div>
+        <small class="note">Your file is processed in memory and never stored. Reports expire after 30 minutes.</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cleaned rows (preview)</h2>
+      <div class="scroll"><table id="preview"><thead><tr>
+        <th>Date</th><th>Product</th><th>Category</th><th>Qty</th><th>Unit price</th><th>Revenue</th><th>City</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Built by <strong>Zohaib Ullah</strong> — Full-Stack Developer ·
+  <a href="https://github.com/Zohaibullah19/sheetsense">GitHub repo</a></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
