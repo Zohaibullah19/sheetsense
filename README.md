@@ -34,7 +34,7 @@ and builds the summary a shop owner actually wants.
 
 ## Demo
 
-Live demo: https://sheetsense.onrender.com
+Live demo: https://sheetsense-kwn0.onrender.com
 (free tier — the first load may take ~30s while the demo wakes up)
 
 Click **“Try the messy sample”** to see it clean a deliberately messy sheet:
